@@ -30,7 +30,7 @@
     <form class="add-form" method="POST" action="{{ route('tasks.store') }}">
         @csrf
         <input type="text" name="title" placeholder="New task title" required maxlength="255">
-        <input type="text" name="notes" placeholder="Notes (optional)">
+        <input type="text" name="notes" placeholder="Notes (optional)" maxlength="1000">
         <button type="submit">Add task</button>
     </form>
 

@@ -29,8 +29,8 @@
 
     <form class="add-form" method="POST" action="{{ route('tasks.store') }}">
         @csrf
-        <input type="text" name="title" placeholder="New task title" required maxlength="255" aria-label="New task title">
-        <input type="text" name="notes" placeholder="Notes (optional)" maxlength="1000" aria-label="Notes (optional)">
+        <input type="text" name="title" value="{{ is_string(old('title')) ? old('title') : '' }}" placeholder="New task title" required maxlength="255" aria-label="New task title">
+        <input type="text" name="notes" value="{{ is_string(old('notes')) ? old('notes') : '' }}" placeholder="Notes (optional)" maxlength="1000" aria-label="Notes (optional)">
         <button type="submit">Add task</button>
     </form>
 

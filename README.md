@@ -37,6 +37,10 @@ php artisan serve
 
 `vendor/` and `.env` are intentionally not committed (see `.gitignore`); run `composer install` after cloning.
 
+## Tests
+
+After `composer install`, run `php artisan test`. The suite uses in-memory SQLite and needs no local `.env` or database file.
+
 ## How it works
 
 | Method | Route | Name | What it does |

@@ -29,8 +29,8 @@
 
     <form class="add-form" method="POST" action="{{ route('tasks.store') }}">
         @csrf
-        <input type="text" name="title" placeholder="New task title" required maxlength="255">
-        <input type="text" name="notes" placeholder="Notes (optional)" maxlength="1000">
+        <input type="text" name="title" placeholder="New task title" required maxlength="255" aria-label="New task title">
+        <input type="text" name="notes" placeholder="Notes (optional)" maxlength="1000" aria-label="Notes (optional)">
         <button type="submit">Add task</button>
     </form>
 
@@ -48,7 +48,7 @@
                             <form method="POST" action="{{ route('tasks.update-status', $task) }}">
                                 @csrf
                                 @method('PATCH')
-                                <select name="status" onchange="this.form.submit()">
+                                <select name="status" onchange="this.form.submit()" aria-label="Status for {{ $task->title }}">
                                     @foreach (['todo', 'doing', 'done'] as $option)
                                         <option value="{{ $option }}" @selected($task->status === $option)>
                                             {{ ucfirst($option) }}
@@ -60,7 +60,7 @@
                                   onsubmit="return confirm('Delete this task?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="delete">Delete</button>
+                                <button type="submit" class="delete"  aria-label="Delete {{ $task->title }}">Delete</button>
                             </form>
                         </div>
                     </article>

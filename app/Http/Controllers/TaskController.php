@@ -24,7 +24,7 @@ class TaskController extends Controller
 
         Task::create($validated + ['status' => 'todo']);
 
-        return redirect()->route('tasks.index');
+        return redirect()->route('tasks.index')->with('status', 'Task added.');
     }
 
     public function updateStatus(Request $request, Task $task): RedirectResponse
@@ -35,13 +35,13 @@ class TaskController extends Controller
 
         $task->update($validated);
 
-        return redirect()->route('tasks.index');
+        return redirect()->route('tasks.index')->with('status', 'Task updated.');
     }
 
     public function destroy(Task $task): RedirectResponse
     {
         $task->delete();
 
-        return redirect()->route('tasks.index');
+        return redirect()->route('tasks.index')->with('status', 'Task deleted.');
     }
 }

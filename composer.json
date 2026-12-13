@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "aungzayyanaing/laravel-task-board",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "A small Laravel 13 task board with SQLite and plain CSS.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {

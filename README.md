@@ -4,10 +4,10 @@ A small, single-page task board built with Laravel 13 (PHP 8.3). Tasks are store
 
 ## What you can do
 
-- Add a task with a required title (up to 255 characters) and optional notes. New tasks start in To do.
+- Add a task with a required title (up to 255 characters) and optional notes (up to 1000 characters). New tasks start in To do.
 - Move a task by choosing a status from its dropdown; the form submits when the selection changes.
 - Delete a task. The browser asks for confirmation first.
-- See validation errors on the page if the title is missing or too long, or the status is invalid.
+- See validation errors on the page if the title is missing or too long, the notes are too long, or the status is invalid.
 
 ## What it does not do
 

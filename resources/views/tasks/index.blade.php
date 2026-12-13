@@ -13,6 +13,10 @@
         <p>A tiny Laravel task board: add a task, move it across statuses, delete it when done.</p>
     </header>
 
+    @if (session('status'))
+        <p class="status" role="status">{{ session('status') }}</p>
+    @endif
+    
     @if ($errors->any())
         <div class="errors">
             <ul>

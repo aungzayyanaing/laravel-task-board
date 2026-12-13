@@ -25,6 +25,8 @@ A small, single-page task board built with Laravel 13 (PHP 8.3). Tasks are store
 ## Run it
 
 ```bash
+git clone https://github.com/aungzayyanaing/laravel-task-board.git
+cd laravel-task-board
 composer install
 cp .env.example .env
 php artisan key:generate

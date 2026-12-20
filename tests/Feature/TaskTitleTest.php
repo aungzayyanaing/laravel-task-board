@@ -42,5 +42,23 @@ class TaskTitleTest extends TestCase
             ->assertSessionHasErrors('title');
 
         $this->assertDatabaseCount('tasks', 0);
+}
+    
+    public function test_board_allows_full_length_astral_plane_title_and_notes(): void
+    {
+        // Browsers count maxlength in UTF-16 code units, so the form must
+        // allow two units for each of the 255 title / 1,000 notes characters.
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('maxlength="510"', false)
+            ->assertSee('maxlength="2000"', false);
+
+        $title = str_repeat("\u{1F600}", 255);
+        $notes = str_repeat("\u{1F600}", 1000);
+
+        $this->post('/tasks', ['title' => $title, 'notes' => $notes])
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('tasks', ['title' => $title, 'notes' => $notes]);
     }
 }

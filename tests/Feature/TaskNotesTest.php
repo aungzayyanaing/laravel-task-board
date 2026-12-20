@@ -35,4 +35,14 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
             'notes' => null,
         ]);
     }
+
+    public function test_notes_that_are_not_valid_utf8_are_rejected(): void
+    {
+        $this->post('/tasks', [
+            'title' => 'Water plants',
+            'notes' => "Water the ferns \xFF",
+        ])->assertSessionHasErrors('notes');
+
+        $this->assertDatabaseCount('tasks', 0);
+    }
 }

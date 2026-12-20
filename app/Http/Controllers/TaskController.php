@@ -20,7 +20,7 @@ class TaskController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255|regex:/[\p{L}\p{N}\p{P}\p{S}]/u',
-            'notes' => 'nullable|string|max:1000',
+            'notes' => 'nullable|string|max:1000|regex:/\A[\s\S]*\z/u',
         ]);
 
         if (isset($validated['notes']) && preg_match('/[\p{L}\p{N}\p{P}\p{S}]/u', $validated['notes']) === 0) {

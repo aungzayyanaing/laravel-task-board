@@ -35,15 +35,20 @@ class TaskController extends Controller
         $submissionToken = $validated['submission_token'] ?? null;
         unset($validated['submission_token']);
 
-        if ($submissionToken !== null && ! Cache::add('task-submission:'.$submissionToken, true, now()->addDay())) {
+        $submissionKey = $submissionToken === null ? null : 'task-submission:'.$submissionToken.':'.hash('sha256', json_encode([
+            $validated['title'],
+            $validated['notes'] ?? null,
+        ], JSON_THROW_ON_ERROR));
+
+        if ($submissionKey !== null && ! Cache::add($submissionKey, true, now()->addDay())) {
             return redirect()->route('tasks.index')->with('status', 'Task already added.');
         }
 
         try {
             Task::create($validated + ['status' => 'todo']);
         } catch (Throwable $exception) {
-            if ($submissionToken !== null) {
-                Cache::forget('task-submission:'.$submissionToken);
+            if ($submissionKey !== null) {
+                Cache::forget($submissionKey);
             }
 
             throw $exception;

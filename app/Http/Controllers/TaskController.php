@@ -19,7 +19,7 @@ class TaskController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
+            'title' => 'required|string|max:255|regex:/[\p{L}\p{N}\p{P}\p{S}]/u',
             'notes' => 'nullable|string|max:1000',
         ]);
 

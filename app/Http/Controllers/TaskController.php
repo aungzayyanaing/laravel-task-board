@@ -23,6 +23,10 @@ class TaskController extends Controller
             'notes' => 'nullable|string|max:1000',
         ]);
 
+        if (isset($validated['notes']) && preg_match('/[\p{L}\p{N}\p{P}\p{S}]/u', $validated['notes']) === 0) {
+                $validated['notes'] = null;
+        }
+        
         Task::create($validated + ['status' => 'todo']);
 
         return redirect()->route('tasks.index')->with('status', 'Task added.');

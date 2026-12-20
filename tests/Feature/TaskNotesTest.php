@@ -40,7 +40,7 @@ class TaskNotesTest extends TestCase
     {
         $this->post('/tasks', [
             'title' => 'Water plants',
-            'notes' => "Water the ferns\xFF",
+            'notes' => "Water the ferns \xFF",
         ])->assertSessionHasErrors('notes');
 
         $this->assertDatabaseCount('tasks', 0);
@@ -60,7 +60,7 @@ class TaskNotesTest extends TestCase
     {
         $this->post('/tasks', [
             'title' => 'Water plants',
-            'notes' => "Bad\u{0085}notes",
+            'notes' => "Bad\u{009B}notes",
         ])->assertSessionHasErrors('notes');
 
         $this->assertDatabaseCount('tasks', 0);

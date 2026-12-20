@@ -16,4 +16,13 @@ class TaskTitleTest extends TestCase
 
         $this->assertDatabaseCount('tasks', 0);
     }
+
+    public function test_title_must_not_contain_control_characters(): void
+        {
+        $this->post('/tasks', ['title' => "Bad\x00title"])
+            ->assertSessionHasErrors('title');
+
+        $this->assertDatabaseCount('tasks', 0);
+        }
+
 }

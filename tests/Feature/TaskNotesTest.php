@@ -55,4 +55,14 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
         $this->assertDatabaseCount('tasks', 0);
     }
+
+    public function test_notes_must_not_contain_c1_control_characters(): void
+    {
+        $this->post('/tasks', [
+            'title' => 'Water plants',
+            'notes' => "Bad\u{009B}notes",
+        ])->assertSessionHasErrors('notes');
+
+        $this->assertDatabaseCount('tasks', 0);
     }
+}

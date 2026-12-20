@@ -29,6 +29,7 @@
 
     <form class="add-form" method="POST" action="{{ route('tasks.store') }}">
         @csrf
+        <input type="hidden" name="submission_token" value="{{ $submissionToken }}">
         <input type="text" name="title" value="{{ is_string(old('title')) ? old('title') : '' }}" placeholder="New task title" required maxlength="510" aria-label="New task title">
         <input type="text" name="notes" value="{{ is_string(old('notes')) ? old('notes') : '' }}" placeholder="Notes (optional)" maxlength="2000" aria-label="Notes (optional)">
         <button type="submit">Add task</button>

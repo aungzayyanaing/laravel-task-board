@@ -11,7 +11,8 @@ class TaskController extends Controller
 {
     public function index(): View
     {
-        $tasks = Task::latest()->get();
+        $tasks = Task::latest()->orderByDesc('id')->get();
+
         return view('tasks.index', compact('tasks'));
     }
 

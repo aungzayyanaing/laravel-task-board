@@ -18,16 +18,27 @@ class TaskTitleTest extends TestCase
     }
 
     public function test_title_must_not_contain_control_characters(): void
-        {
+    {
         $this->post('/tasks', ['title' => "Bad\x00title"])
             ->assertSessionHasErrors('title');
 
         $this->assertDatabaseCount('tasks', 0);
-        }
+    }
 
     public function test_title_must_not_contain_c1_control_characters(): void
     {
         $this->post('/tasks', ['title' => "Bad\u{0085}title"])
+            ->assertSessionHasErrors('title');
+
+        $this->assertDatabaseCount('tasks', 0);
+    }
+
+    public function test_title_must_not_contain_bidi_control_characters(): void
+    {
+        $this->post('/tasks', ['title' => "Bad\u{202E}title"])
+            ->assertSessionHasErrors('title');
+
+        $this->post('/tasks', ['title' => "Bad\u{2066}title"])
             ->assertSessionHasErrors('title');
 
         $this->assertDatabaseCount('tasks', 0);

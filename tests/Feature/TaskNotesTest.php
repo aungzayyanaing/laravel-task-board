@@ -4,19 +4,19 @@ namespace Tests\Feature;
 
 use App\Models\Task;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-    use Tests\TestCase;
-    
-    class TaskNotesTest extends TestCase
-    {
-        use RefreshDatabase;
-    
+use Tests\TestCase;
+
+class TaskNotesTest extends TestCase
+{
+    use RefreshDatabase;
+
     public function test_task_notes_consisting_of_zero_are_shown(): void
-        {
-            Task::create([
-                'title' => 'Count down',
-                'notes' => '0',
-                'status' => 'todo',
-    ]);
+    {
+        Task::create([
+            'title' => 'Count down',
+            'notes' => '0',
+            'status' => 'todo',
+        ]);
 
         $this->get('/')
             ->assertOk()
@@ -61,6 +61,21 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
         $this->post('/tasks', [
             'title' => 'Water plants',
             'notes' => "Bad\u{009B}notes",
+        ])->assertSessionHasErrors('notes');
+
+        $this->assertDatabaseCount('tasks', 0);
+    }
+
+    public function test_notes_must_not_contain_bidi_control_characters(): void
+    {
+        $this->post('/tasks', [
+            'title' => 'Water plants',
+            'notes' => "Bad\u{202E}notes",
+        ])->assertSessionHasErrors('notes');
+
+        $this->post('/tasks', [
+            'title' => 'Water plants',
+            'notes' => "Bad\u{2066}notes",
         ])->assertSessionHasErrors('notes');
 
         $this->assertDatabaseCount('tasks', 0);

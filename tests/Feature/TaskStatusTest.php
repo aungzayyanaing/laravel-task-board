@@ -16,7 +16,7 @@ class TaskStatusTest extends TestCase
 
         // Laravel's `in` rule alone accepts an array of allowed values,
         // which would reach Task::update() as an array.
-        $this->post(route('tasks.status', $task), ['status' => ['doing']])
+        $this->patch(route('tasks.update-status', $task), ['status' => ['doing']])
             ->assertSessionHasErrors('status');
 
         $this->assertSame('todo', $task->refresh()->status);

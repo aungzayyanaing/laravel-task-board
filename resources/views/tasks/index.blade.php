@@ -41,7 +41,7 @@
                 @forelse ($tasks->where('status', $status) as $task)
                     <article class="task">
                         <strong>{{ $task->title }}</strong>
-                        @if ($task->notes)
+                        @if (filled($task->notes))
                             <p>{{ $task->notes }}</p>
                         @endif
                         <div class="task-actions">

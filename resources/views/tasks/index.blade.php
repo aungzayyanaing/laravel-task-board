@@ -55,9 +55,10 @@
                                         </option>
                                     @endforeach
                                 </select>
+                                <noscript><button type="submit" class="move" aria-label="Move {{ $task->title }}">Move</button></noscript>
                             </form>
                             <form method="POST" action="{{ route('tasks.destroy', $task) }}"
-                                  onsubmit="return confirm('Delete this task?')">
+                             onsubmit="return confirm('Delete this task?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="delete"  aria-label="Delete {{ $task->title }}">Delete</button>

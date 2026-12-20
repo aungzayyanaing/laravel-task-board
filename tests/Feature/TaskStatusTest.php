@@ -21,4 +21,15 @@ class TaskStatusTest extends TestCase
 
         $this->assertSame('todo', $task->refresh()->status);
     }
+
+    public function test_board_offers_a_move_button_when_javascript_is_unavailable(): void
+    {
+        Task::create(['title' => 'Water the plants']);
+
+        // The status dropdown submits on change, which needs JavaScript;
+        // without it there must still be a button to submit the form.
+        $this->get(route('tasks.index'))
+            ->assertOk()
+            ->assertSee('<noscript><button type="submit" class="move" aria-label="Move Water the plants">Move</button></noscript>', false);
+    }
 }

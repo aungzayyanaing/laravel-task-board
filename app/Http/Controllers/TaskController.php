@@ -30,7 +30,7 @@ class TaskController extends Controller
     public function updateStatus(Request $request, Task $task): RedirectResponse
     {
         $validated = $request->validate([
-            'status' => 'required|in:todo,doing,done',
+            'status' => 'required|string|in:todo,doing,done',
         ]);
 
         $task->update($validated);

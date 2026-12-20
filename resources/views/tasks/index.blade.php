@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Board</title>
     <link rel="stylesheet" href="{{ asset('css/board.css') }}">
+    <noscript><style>.delete-form { display: none; }</style></noscript>
 </head>
 <body>
 <main class="board">
@@ -16,7 +17,7 @@
     @if (session('status'))
         <p class="status" role="status">{{ session('status') }}</p>
     @endif
-    
+
     @if ($errors->any())
         <div class="errors">
             <ul>
@@ -57,12 +58,13 @@
                                 </select>
                                 <noscript><button type="submit" class="move" aria-label="Move {{ $task->title }}">Move</button></noscript>
                             </form>
-                            <form method="POST" action="{{ route('tasks.destroy', $task) }}"
-                             onsubmit="return confirm('Delete this task?')">
+                            <form class="delete-form" method="POST" action="{{ route('tasks.destroy', $task) }}"
+                                  onsubmit="return confirm('Delete this task?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="delete"  aria-label="Delete {{ $task->title }}">Delete</button>
+                                <button type="submit" class="delete" aria-label="Delete {{ $task->title }}">Delete</button>
                             </form>
+                            <noscript><a class="delete" href="{{ route('tasks.confirm-delete', $task) }}" aria-label="Delete {{ $task->title }}">Delete</a></noscript>
                         </div>
                     </article>
                 @empty

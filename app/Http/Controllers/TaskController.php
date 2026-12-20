@@ -43,6 +43,11 @@ class TaskController extends Controller
         return redirect()->route('tasks.index')->with('status', 'Task updated.');
     }
 
+    public function confirmDelete(Task $task): View
+    {
+        return view('tasks.delete', compact('task'));
+    }
+
     public function destroy(Task $task): RedirectResponse
     {
         $task->delete();

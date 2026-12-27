@@ -60,7 +60,6 @@ class TaskNotesTest extends TestCase
         $this->assertDatabaseCount('tasks', 0);
     }
 
-
     public function test_notes_at_the_limit_with_browser_line_endings_are_accepted(): void
     {
         $notes = str_repeat("abc\r\n", 249).'abcd';

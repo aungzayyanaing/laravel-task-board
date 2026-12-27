@@ -50,14 +50,14 @@
                             <form method="POST" action="{{ route('tasks.update-status', $task) }}">
                                 @csrf
                                 @method('PATCH')
-                                <select name="status" onchange="this.form.submit()" aria-label="Status for {{ $task->title }}">
+                                <select name="status" aria-label="Status for {{ $task->title }}">
                                     @foreach (['todo', 'doing', 'done'] as $option)
                                         <option value="{{ $option }}" @selected($task->status === $option)>
                                             {{ ucfirst($option) }}
                                         </option>
                                     @endforeach
                                 </select>
-                                <noscript><button type="submit" class="move" aria-label="Move {{ $task->title }}">Move</button></noscript>
+                                <button type="submit" class="move" aria-label="Move {{ $task->title }}">Move</button>
                             </form>
                             <form class="delete-form" method="POST" action="{{ route('tasks.destroy', $task) }}"
                                   onsubmit="return confirm('Delete this task?')">

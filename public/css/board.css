@@ -32,3 +32,4 @@ header p { color: #6b7280; margin: 0 0 24px; }
 @media (max-width: 720px) { .columns { grid-template-columns: 1fr; } }
 .status { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 8px 16px; margin: 0 0 16px; color: #166534; }
 
+.board > p { overflow-wrap: anywhere; }

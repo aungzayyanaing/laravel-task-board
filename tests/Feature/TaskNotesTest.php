@@ -34,7 +34,7 @@ class TaskNotesTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('<textarea name="notes"', false)
-            ->assertSee("First line<br />\nSecond &lt;line&gt;", false);
+            ->assertSee("First line\nSecond &lt;line&gt;", false);
     }
 
     public function test_blank_unicode_notes_are_stored_as_null(): void

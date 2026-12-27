@@ -21,8 +21,10 @@
     @if ($errors->any())
         <div class="errors" role="alert">
             <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
+                @foreach ($errors->getMessages() as $field => $messages)
+                    @foreach ($messages as $error)
+                        <li @if ($loop->first) id="{{ $field }}-error" @endif>{{ $error }}</li>
+                    @endforeach
                 @endforeach
             </ul>
         </div>
@@ -31,8 +33,8 @@
     <form class="add-form" method="POST" action="{{ route('tasks.store') }}">
         @csrf
         <input type="hidden" name="submission_token" value="{{ $submissionToken }}">
-        <input type="text" name="title" value="{{ is_string(old('title')) ? old('title') : '' }}" placeholder="New task title" required maxlength="510" aria-label="New task title">
-        <input type="text" name="notes" value="{{ is_string(old('notes')) ? old('notes') : '' }}" placeholder="Notes (optional)" maxlength="2000" aria-label="Notes (optional)">
+        <input type="text" name="title" value="{{ is_string(old('title')) ? old('title') : '' }}" placeholder="New task title" required maxlength="510" aria-label="New task title" @error('title') aria-invalid="true" aria-describedby="title-error" @enderror>
+        <input type="text" name="notes" value="{{ is_string(old('notes')) ? old('notes') : '' }}" placeholder="Notes (optional)" maxlength="2000" aria-label="Notes (optional)" @error('notes') aria-invalid="true" aria-describedby="notes-error" @enderror>
         <button type="submit">Add task</button>
     </form>
 

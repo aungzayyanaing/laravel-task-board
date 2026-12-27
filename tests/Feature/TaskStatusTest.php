@@ -32,4 +32,15 @@ class TaskStatusTest extends TestCase
             ->assertOk()
             ->assertSee('<noscript><button type="submit" class="move" aria-label="Move Water the plants">Move</button></noscript>', false);
     }
+
+    public function test_moving_a_task_to_its_current_status_reports_no_move(): void
+    {
+        $task = Task::create(['title' => 'Already in To do']);
+
+        $this->patch(route('tasks.update-status', $task), ['status' => 'todo'])
+            ->assertRedirect(route('tasks.index'))
+            ->assertSessionHas('status', 'Task is already in that column.');
+
+        $this->assertSame('todo', $task->refresh()->status);
+    }
 }

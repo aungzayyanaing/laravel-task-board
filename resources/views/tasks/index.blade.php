@@ -19,7 +19,7 @@
     @endif
 
     @if ($errors->any())
-        <div class="errors">
+        <div class="errors" role="alert">
             <ul>
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>

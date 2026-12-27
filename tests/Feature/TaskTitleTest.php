@@ -22,6 +22,15 @@ class TaskTitleTest extends TestCase
         $this->post('/tasks', ['title' => "Bad\x00title"])
             ->assertSessionHasErrors('title');
 
+        $this->post('/tasks', ['title' => "Bad\x09title"])
+            ->assertSessionHasErrors('title');
+
+        $this->post('/tasks', ['title' => "Bad\x0Atitle"])
+            ->assertSessionHasErrors('title');
+
+        $this->post('/tasks', ['title' => "Bad\x0Dtitle"])
+            ->assertSessionHasErrors('title');
+
         $this->assertDatabaseCount('tasks', 0);
     }
 

@@ -34,7 +34,7 @@
         @csrf
         <input type="hidden" name="submission_token" value="{{ $submissionToken }}">
         <input type="text" name="title" value="{{ is_string(old('title')) ? old('title') : '' }}" placeholder="New task title" required maxlength="510" aria-label="New task title" @error('title') aria-invalid="true" aria-describedby="title-error" @enderror>
-        <input type="text" name="notes" value="{{ is_string(old('notes')) ? old('notes') : '' }}" placeholder="Notes (optional)" maxlength="2000" aria-label="Notes (optional)" @error('notes') aria-invalid="true" aria-describedby="notes-error" @enderror>
+        <textarea name="notes" placeholder="Notes (optional)" maxlength="2000" rows="2" aria-label="Notes (optional)" @error('notes') aria-invalid="true" aria-describedby="notes-error" @enderror>{{ is_string(old('notes')) ? old('notes') : '' }}</textarea>
         <button type="submit">Add task</button>
     </form>
 
@@ -46,7 +46,7 @@
                     <article class="task">
                         <strong>{{ $task->title }}</strong>
                         @if (filled($task->notes))
-                            <p>{{ $task->notes }}</p>
+                            <p>{!! nl2br(e($task->notes)) !!}</p>
                         @endif
                         <div class="task-actions">
                             <form method="POST" action="{{ route('tasks.update-status', $task) }}">

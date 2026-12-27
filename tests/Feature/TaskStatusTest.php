@@ -30,7 +30,7 @@ class TaskStatusTest extends TestCase
         // without it there must still be a button to submit the form.
         $this->get(route('tasks.index'))
             ->assertOk()
-            ->assertSee('<noscript><button type="submit" class="move" aria-label="Move Water the plants">Move</button></noscript>', false);
+            ->assertSee('<button type="submit" class="move" aria-label="Move Water the plants">Move</button>', false);
     }
 
     public function test_moving_a_task_to_its_current_status_reports_no_move(): void

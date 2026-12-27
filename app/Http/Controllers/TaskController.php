@@ -88,7 +88,4 @@ class TaskController extends Controller
         return redirect()->route('tasks.index')->with('status', 'Task deleted.');
     }
 }
-if (is_string($request->input('notes'))) {
-            $request->merge(['notes' => str_replace(["\r\n", "\r"], "\n", $request->input('notes'))]);
-        
 

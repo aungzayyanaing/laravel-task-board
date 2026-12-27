@@ -63,6 +63,10 @@ class TaskController extends Controller
             'status' => 'required|string|in:todo,doing,done',
         ]);
 
+        if ($task->status === $validated['status']) {            
+            return redirect()->route('tasks.index')->with('status', 'Task is already in that column.');    
+        } 
+        
         $task->update($validated);
 
         return redirect()->route('tasks.index')->with('status', 'Task updated.');

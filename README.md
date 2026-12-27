@@ -6,7 +6,7 @@ A small, single-page task board built with Laravel 13 (PHP 8.3). Tasks are store
 
 - Add a task with a required title (up to 255 characters) and optional notes (up to 1000 characters). New tasks start in To do.
 - Resubmitting the same add-task form (for example, by double-clicking Add task) does not create a duplicate task.
-- Move a task by choosing a status from its dropdown; the form submits when the selection changes.
+- Move a task by choosing a status from its dropdown and pressing Move.
 - Delete a task. The browser asks for confirmation first; without JavaScript, a confirmation page is shown instead.
 - See validation errors on the page if the title is missing or too long, the notes are too long, or the status is invalid.
 

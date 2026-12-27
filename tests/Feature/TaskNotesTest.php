@@ -23,6 +23,20 @@ class TaskNotesTest extends TestCase
             ->assertSee('<p>0</p>', false);
     }
 
+    public function test_line_breaks_in_notes_are_preserved(): void
+    {
+        Task::create([
+            'title' => 'Plan trip',
+            'notes' => "First line\nSecond <line>",
+            'status' => 'todo',
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<textarea name="notes"', false)
+            ->assertSee("First line<br />\nSecond &lt;line&gt;", false);
+    }
+
     public function test_blank_unicode_notes_are_stored_as_null(): void
     {
         $this->post('/tasks', [

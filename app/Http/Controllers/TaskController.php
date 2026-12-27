@@ -22,6 +22,10 @@ class TaskController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        if (is_string($request->input('notes'))) {
+            $request->merge(['notes' => str_replace(["\r\n", "\r"], "\n", $request->input('notes'))]);
+        }
+
         $validated = $request->validate([
             'title' => 'required|string|max:255|regex:/[\p{L}\p{N}\p{P}\p{S}]/u|not_regex:/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\x{0080}-\x{009F}\x{202A}-\x{202E}\x{2066}-\x{2069}]/u',
             'notes' => 'nullable|string|max:1000|regex:/\A[\s\S]*\z/u|not_regex:/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\x{0080}-\x{009F}\x{202A}-\x{202E}\x{2066}-\x{2069}]/u',
@@ -84,3 +88,7 @@ class TaskController extends Controller
         return redirect()->route('tasks.index')->with('status', 'Task deleted.');
     }
 }
+if (is_string($request->input('notes'))) {
+            $request->merge(['notes' => str_replace(["\r\n", "\r"], "\n", $request->input('notes'))]);
+        
+

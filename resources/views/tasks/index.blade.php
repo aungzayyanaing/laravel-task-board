@@ -46,7 +46,7 @@
                     <article class="task">
                         <strong>{{ $task->title }}</strong>
                         @if (filled($task->notes))
-                            <p>{!! nl2br(e($task->notes)) !!}</p>
+                            <p>{{ $task->notes }}</p>
                         @endif
                         <div class="task-actions">
                             <form method="POST" action="{{ route('tasks.update-status', $task) }}">

@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\TaskFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 
 class Task extends Model
 {
+    /** @use HasFactory<TaskFactory> */
+    use HasFactory;
+
     protected $fillable = ['title', 'notes', 'status'];
 
     public const STATUSES = ['todo', 'doing', 'done'];
